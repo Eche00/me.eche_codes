@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Six_Caps } from "next/font/google";
+import { motion, useAnimationControls, type Variants } from "framer-motion";
 
 // next/font loaders must be declared at module scope
 const sixCaps = Six_Caps({ weight: "400", subsets: ["latin"] });
@@ -37,9 +38,6 @@ const LAPTOPS = [
   {
     img: "https://lh3.googleusercontent.com/aida/ALJJyrAJSQW3hSJthxAiqkg-Hrnwfb4fDnr0uoISHicdqEhRKq4XRMXS_OAWFyalLoHbPmOmctfYrnFUYcCsXQ8q8PNF1QNw5I1b6FEvIb_0s2P0ID_ZgTIseCxl7vnyKB7IxT49HMPOY3HfhclpkLIG7iIlV9mxrdoRyJDeT31iVsEsEuFcMC7AAVQbnkIyRbG9OZXYQvnH4f60UOf2m0lvcZQJYd6u2N1-cypwAYW6md5YCWpDOkqJVN-9Xg",
   },
-  {
-    img: "https://lh3.googleusercontent.com/aida/ALJJyrAJSQW3hSJthxAiqkg-Hrnwfb4fDnr0uoISHicdqEhRKq4XRMXS_OAWFyalLoHbPmOmctfYrnFUYcCsXQ8q8PNF1QNw5I1b6FEvIb_0s2P0ID_ZgTIseCxl7vnyKB7IxT49HMPOY3HfhclpkLIG7iIlV9mxrdoRyJDeT31iVsEsEuFcMC7AAVQbnkIyRbG9OZXYQvnH4f60UOf2m0lvcZQJYd6u2N1-cypwAYW6md5YCWpDOkqJVN-9Xg",
-  },
 ];
 
 // Vertical position of each laptop, repeating: top, bottom, center, top, bottom, center...
@@ -50,10 +48,36 @@ const PER_SET = 6;
 const COPIES = 3; // identical sets laid end to end so the loop never shows a gap
 const SPEED = 3; // px the laptops move per px of page scroll (this page only scrolls a little, so keep it high)
 
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+// The text content zooms in on load, then its children play their own animations one after another.
+const page: Variants = { hidden: { scale: 0.9, opacity: 0 }, show: { scale: 1, opacity: 1, transition: { duration: 0.9, ease: EASE, when: "beforeChildren", staggerChildren: 0.12 } } };
+
+const title: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.06 } } };
+
+const letter: Variants = { hidden: { y: 120, opacity: 0, rotateX: -50 }, show: { y: 0, opacity: 1, rotateX: 0, transition: { duration: 0.9, ease: EASE } } };
+
+const blurIn: Variants = { hidden: { opacity: 0, y: 20, filter: "blur(8px)" }, show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: EASE } } };
+
+const row: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.15 } } };
+
+const fade: Variants = { hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } };
+
+// The whole laptop set glides in from the right
+const laptopsIn: Variants = { hidden: { x: "40vw", opacity: 0 }, show: { x: 0, opacity: 1, transition: { duration: 1.4, ease: EASE, delay: 0.2 } } };
+
 function ArchiveHero() {
   const trackRef = useRef<HTMLDivElement>(null);
   const wheelExtra = useRef(0); // used only when the page is too short to scroll
   const [shift, setShift] = useState(0); // px the track is moved to the left
+  const controls = useAnimationControls();
+
+  // Runs on every visit to this page: snap everything back to hidden, then play the full sequence again.
+  // The same controls drive the text and the laptops' entrance.
+  useEffect(() => {
+    controls.set("hidden");
+    controls.start("show");
+  }, [controls]);
 
   const update = useCallback(() => {
     const track = trackRef.current;
@@ -119,29 +143,64 @@ function ArchiveHero() {
     <div className=" overflow-hidden fixed inset-0">
       {/* Overlay: laptops travelling right to left across the hero, looping with scroll */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
-        <div ref={trackRef} style={{ transform: `translate3d(-${shift}px, 0, 0)` }} className="flex h-full w-max py-24 will-change-transform">
-          {laptops}
-        </div>
+        {/* Entrance: the whole set glides in from the right. It's a separate element from the track,
+            so it never fights with the scroll-driven transform below and scrolling works during the entrance. */}
+        <motion.div className="h-full w-full" variants={laptopsIn} initial="hidden" animate={controls}>
+          <div ref={trackRef} style={{ transform: `translate3d(-${shift}px, 0, 0)` }} className="flex h-full w-max py-24 will-change-transform">
+            {laptops}
+          </div>
+        </motion.div>
       </div>
 
-      <section className="mx-auto flex min-h-[82vh] max-w-[90%] flex-col md:justify-end justify-between py-8 ">
-        <div className="flex flex-col items-center md:justify-baseline justify-center gap-4 py-16 md:mt-16 mt-42 text-center ">
-          <h1 className={`${sixCaps.className} text-[120px] uppercase leading-[112px] tracking-[1px] text-white md:text-[280px] md:leading-[264px] md:tracking-[4px]`}>ARCHIVES</h1>
-          <p className="max-w-prose text-pretty text-lg leading-7 text-[#A1A1AA]">A look back at the other projects, experiments, and client work I&apos;ve built along the way.</p>
-        </div>
+      <section className="mx-auto max-w-[90%]">
+        <motion.div variants={page} initial="hidden" animate={controls} style={{ transformOrigin: "top center" }} className="flex min-h-[82vh] flex-col justify-between py-8 md:justify-end">
+          <div className="mt-42 flex flex-col items-center justify-center gap-4 py-16 text-center md:mt-16 md:justify-baseline">
+            <motion.h1
+              variants={title}
+              aria-label="ARCHIVES"
+              style={{ perspective: 800 }}
+              className={`${sixCaps.className} whitespace-nowrap text-[120px] uppercase leading-[112px] tracking-[1px] text-white md:text-[280px] md:leading-[264px] md:tracking-[4px]`}>
+              {"ARCHIVES".split("").map((char, i) => (
+                <motion.span key={i} variants={letter} aria-hidden="true" className="inline-block">
+                  {char}
+                </motion.span>
+              ))}
+            </motion.h1>
 
-        <div className="flex w-full items-center justify-between gap-4">
-          <Link href="#projects" className="inline-flex items-center gap-2 text-[15px] leading-6 text-white transition-opacity duration-150 ease-out hover:opacity-70">
-            Scroll to Explore
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M8 2.5v11" />
-              <path d="M3.5 9 8 13.5 12.5 9" />
-            </svg>
-          </Link>
-          <Link href="#projects" className="text-[15px] leading-6 text-[#A1A1AA] transition-colors duration-150 ease-out hover:text-white">
-            All Projects
-          </Link>
-        </div>
+            <motion.p variants={blurIn} className="max-w-prose text-pretty text-lg leading-7 text-[#A1A1AA]">
+              A look back at the other projects, experiments, and client work I&apos;ve built along the way.
+            </motion.p>
+          </div>
+
+          <motion.div variants={row} className="flex w-full items-center justify-between gap-4">
+            <motion.div variants={fade}>
+              <Link href="#projects" className="inline-flex items-center gap-2 text-[15px] leading-6 text-white transition-opacity duration-150 ease-out hover:opacity-70">
+                Scroll to Explore
+                <motion.svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  animate={{ y: [0, 4, 0] }}
+                  transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut", delay: 2 }}>
+                  <path d="M8 2.5v11" />
+                  <path d="M3.5 9 8 13.5 12.5 9" />
+                </motion.svg>
+              </Link>
+            </motion.div>
+
+            <motion.div variants={fade}>
+              <Link href="#projects" className="text-[15px] leading-6 text-[#A1A1AA] transition-colors duration-150 ease-out hover:text-white">
+                All Projects
+              </Link>
+            </motion.div>
+          </motion.div>
+        </motion.div>
       </section>
     </div>
   );
