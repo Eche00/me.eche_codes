@@ -17,7 +17,6 @@ const sixCaps = Six_Caps({ weight: "400", subsets: ["latin"] });
 export default function HeaderDark() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const no_design = pathname === "/archives";
 
   // Close the menu on route change
   useEffect(() => {
@@ -90,7 +89,6 @@ export default function HeaderDark() {
       </div>
 
       <div id="mobile-nav" hidden={!open} className="fixed inset-x-0 bottom-0 top-[88px] z-50 bg-black md:hidden">
-        {!no_design && <div className="absolute inset-0 bg-gradient-to-b from-[#312E81]/85 via-[#312E81]/55 to-[#0C0C0C]/90 z-10" />}
         <nav aria-label="Mobile navigation" className="mx-auto flex w-full max-w-[85%] flex-col py-4 relative z-30">
           {NAV_LINKS.map(({ label, href }) => {
             const active = isActive(href);

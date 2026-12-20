@@ -8,7 +8,7 @@ function Hero() {
   return (
     <section className="mx-auto flex min-h-[82vh] max-w-[90%] flex-col justify-end py-8 ">
       <div className="flex flex-col items-center justify-baseline gap-4 py-16 text-center">
-        <h1 className={`${sixCaps.className} uppercase leading-[34px] tracking-[1px] text-white text-[280px] leading-[264px] md:tracking-[4px]`}>ECHE</h1>
+        <h1 className={`${sixCaps.className} text-[120px] uppercase leading-[112px] tracking-[1px] text-white md:text-[280px] md:leading-[264px] md:tracking-[4px]`}>ECHE</h1>
         <p className="max-w-prose text-pretty text-lg leading-7 text-[#A1A1AA]">Hey! I&apos;m Eche — a full-stack web developer &amp; UI engineer building fast, accessible digital products.</p>
       </div>
 

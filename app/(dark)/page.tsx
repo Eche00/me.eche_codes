@@ -8,7 +8,6 @@ import ContactEche from "./home/ContactEche";
 function page() {
   return (
     <div className="w-full">
-      <div className="fixed inset-0 bg-gradient-to-b from-[#312E81] via-[#312E81]/55 to-[#0C0C0C]/90 z-10" />
       <section className="relative z-20">
         <Hero />
         <Projects />
