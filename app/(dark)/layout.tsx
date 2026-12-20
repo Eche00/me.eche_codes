@@ -2,22 +2,30 @@
 
 import FooterDark from "@/components/FooterDark";
 import HeaderDark from "@/components/HeaderDark";
-import React from "react";
+import React, { Suspense } from "react";
 import { usePathname } from "next/navigation";
 
-export default function DarkLayout({ children }: { children: React.ReactNode }) {
+function DarkFooter() {
   const pathname = usePathname();
-  const no_design = pathname === "/archives";
+  if (pathname === "/archives") return null;
 
   return (
+    <div>
+      <FooterDark />
+    </div>
+  );
+}
+
+export default function DarkLayout({ children }: { children: React.ReactNode }) {
+  return (
     <section className="bg-black">
-      <HeaderDark />
+      <Suspense fallback={null}>
+        <HeaderDark />
+      </Suspense>
       <div className="relative z-10 min-h-screen pt-20">{children}</div>
-      {!no_design && (
-        <div className="relative z-20">
-          <FooterDark />
-        </div>
-      )}
+      <Suspense fallback={null}>
+        <DarkFooter />
+      </Suspense>
     </section>
   );
 }
