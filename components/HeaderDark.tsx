@@ -9,7 +9,7 @@ const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
-  { label: "Archives", href: "/archives" },
+  { label: "My Archives", href: "/archives" },
   { label: "Contact", href: "/contact" },
 ];
 const sixCaps = Six_Caps({ weight: "400", subsets: ["latin"] });
@@ -89,7 +89,7 @@ export default function HeaderDark() {
       </div>
 
       <div id="mobile-nav" hidden={!open} className="fixed inset-x-0 bottom-0 top-[88px] z-50 bg-black md:hidden">
-        <nav aria-label="Mobile navigation" className="mx-auto flex w-full max-w-[85%] flex-col py-4 relative z-30">
+        <nav aria-label="Mobile navigation" className="mx-auto flex items-center text-center w-full max-w-[85%] flex-col py-4 relative z-30">
           {NAV_LINKS.map(({ label, href }) => {
             const active = isActive(href);
             return (
@@ -98,7 +98,7 @@ export default function HeaderDark() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 onClick={() => setOpen(false)}
-                className={`${sixCaps.className} py-5 text-[72px] uppercase leading-none tracking-[2px] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
+                className={`${sixCaps.className} py-2 text-center text-[72px] uppercase leading-none tracking-[2px] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
                   active ? "text-white" : "text-[#A1A1AA] hover:text-white"
                 }`}>
                 {label}

@@ -6,9 +6,9 @@ const sixCaps = Six_Caps({ weight: "400", subsets: ["latin"] });
 
 function Hero() {
   return (
-    <section className="mx-auto flex min-h-[82vh] max-w-[90%] flex-col justify-end py-8 ">
-      <div className="flex flex-col items-center justify-baseline gap-4 py-16 text-center">
-        <h1 className={`${sixCaps.className} uppercase leading-[34px] tracking-[1px] text-black md:text-[280px] text-[104px] md:leading-[264px] leading-[95px] md:tracking-[4px]`}>WHO IS ECHE ?</h1>
+    <section className="mx-auto flex min-h-[82vh] max-w-[90%] flex-col md:justify-end justify-between py-8 ">
+      <div className="flex flex-col items-center md:justify-baseline justify-center gap-4 py-16 md:mt-16 mt-24 text-center ">
+        <h1 className={`${sixCaps.className} text-[120px] uppercase leading-[112px] tracking-[1px] text-black md:text-[280px] md:leading-[264px] md:tracking-[4px]`}>WHO IS ECHE ?</h1>
         <p className="max-w-prose text-pretty text-lg leading-7 text-[#A1A1AA]">
           {" "}
           I&apos;m a developer, a lifelong learner, and an obsessive builder of clean web systems. When I&apos;m not shipping features or refining UI details, I&apos;m creating fast, accessible digital experiences.
