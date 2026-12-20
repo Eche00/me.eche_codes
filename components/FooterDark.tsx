@@ -6,7 +6,7 @@ const sourceCode = Source_Code_Pro({ weight: "500", subsets: ["latin"] });
 
 function FooterDark() {
   return (
-    <footer className="sticky bottom-0 left-0 w-full z-50">
+    <footer className=" bottom-0 left-0 w-full z-50">
       <div className="mx-auto flex w-full max-w-[90%] flex-col items-center justify-between gap-4 py-6 sm:flex-row">
         <Link
           href="#top"
