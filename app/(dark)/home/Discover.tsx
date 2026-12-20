@@ -6,7 +6,6 @@ const sixCaps = Six_Caps({ weight: "400", subsets: ["latin"] });
 const sourceCode = Source_Code_Pro({ weight: "500", subsets: ["latin"] });
 
 // Replace with your portrait: a file in /public (e.g. "/eche.jpg") or a remote URL
-const PORTRAIT = "/eche.jpg";
 
 function Discover() {
   return (
@@ -19,7 +18,7 @@ function Discover() {
 
         <div className="flex items-center gap-6 lg:col-span-6">
           <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border border-[#2E2E32]">
-            <Image src={PORTRAIT} alt="Portrait of Eche" fill unoptimized sizes="80px" className="object-cover object-[50%_60%]" />
+            <Image src="/eche.png" alt="Portrait of Eche" fill unoptimized sizes="80px" className="object-cover object-[50%_60%]" />
           </div>
           <p className="max-w-prose text-pretty text-[15px] leading-6 text-[#A1A1AA]">
             I&apos;m a software engineer who cares just as much about visual clarity as system reliability. Over the last four years, I&apos;ve partnered with startups and creative teams to ship fast web apps, custom storefronts, and maintainable

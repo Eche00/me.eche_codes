@@ -49,7 +49,6 @@ export default function HeaderDark() {
   return (
     <header className="fixed top-0 left-0 w-full  z-50  text-white">
       <div aria-hidden="true" className="absolute inset-0 -z-10 backdrop-blur-md" />
-      {/* bg-[#0C0C0C]/65 */}
       <div className="mx-auto flex w-full max-w-[90%] items-center justify-between gap-6 py-6">
         {/* Logo */}
         <Link href="/" aria-label="eche_codes, home" onClick={() => setOpen(false)} className="inline-flex items-baseline gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
